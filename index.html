@@ -429,6 +429,64 @@
             opacity: 0.85;
         }
 
+        /* Starter Template Preview Placeholders */
+        .template-showcase {
+            margin-bottom: 22px;
+            padding: 14px;
+            border-radius: 16px;
+            background-color: var(--bg-color);
+            border: 1px dashed var(--card-border);
+        }
+
+        .template-showcase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: var(--muted-text);
+        }
+
+        .placeholder-tag {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 0.68rem;
+        }
+
+        .template-thumbs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .template-thumb {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            background-color: var(--card-bg);
+        }
+
+        .template-thumb img {
+            display: block;
+            width: 100%;
+            height: 76px;
+            object-fit: cover;
+        }
+
+        .template-caption {
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            color: var(--muted-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         .features-list {
             list-style: none;
             margin-bottom: 30px;
@@ -643,21 +701,40 @@
             <p>Flexible monthly partnerships or straightforward one-time builds designed to scale with your business goals.</p>
         </div>
         <div class="pricing-grid">
-            <!-- Starter Tier -->
+            <!-- Starter Tier (Recreated with Template Option & Temporary Sample Previews) -->
             <div class="pricing-card">
                 <h3>Starter</h3>
-                <p>Essential digital presence for emerging tristate businesses.</p>
+                <p>Essential digital presence or fast template launch for emerging tristate businesses.</p>
                 <div class="price-stack">
                     <div class="price-monthly">$150<span>/mo</span></div>
-                    <div class="price-upfront">or $1,500 one-time build</div>
+                    <div class="price-upfront">or $1,500 one-time build (or choose a Starter Template)</div>
                 </div>
+
+                <!-- Temporary Placeholder Template Previews -->
+                <div class="template-showcase">
+                    <div class="template-showcase-header">
+                        <span>Starter Templates</span>
+                        <span class="placeholder-tag">Sample Placeholder</span>
+                    </div>
+                    <div class="template-thumbs">
+                        <div class="template-thumb">
+                            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160' viewBox='0 0 320 160'%3E%3Crect width='320' height='160' fill='%23E8E0D0'/%3E%3Crect x='20' y='20' width='120' height='16' rx='4' fill='%23263123'/%3E%3Crect x='20' y='46' width='190' height='10' rx='3' fill='%236F7A6C'/%3E%3Crect x='20' y='74' width='280' height='62' rx='8' fill='%23C58B66' fill-opacity='0.35'/%3E%3Ctext x='160' y='110' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%23263123'%3ETemplate A (Placeholder)%3C/text%3E%3C/svg%3E" alt="Placeholder preview of Starter Template A">
+                            <div class="template-caption">Template A — Local Service</div>
+                        </div>
+                        <div class="template-thumb">
+                            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160' viewBox='0 0 320 160'%3E%3Crect width='320' height='160' fill='%2333402F'/%3E%3Crect x='20' y='20' width='140' height='16' rx='4' fill='%23F4EFE6'/%3E%3Crect x='20' y='46' width='170' height='10' rx='3' fill='%23B9C2B3'/%3E%3Crect x='20' y='74' width='280' height='62' rx='8' fill='%23C58B66' fill-opacity='0.45'/%3E%3Ctext x='160' y='110' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%23F4EFE6'%3ETemplate B (Placeholder)%3C/text%3E%3C/svg%3E" alt="Placeholder preview of Starter Template B">
+                            <div class="template-caption">Template B — Studio Landing</div>
+                        </div>
+                    </div>
+                </div>
+
                 <ul class="features-list">
-                    <li>Single-Page Custom Design</li>
+                    <li>Single-Page Custom Design or Starter Template Option</li>
                     <li>System-Aware Dark & Light Mode</li>
                     <li>Mobile Responsive Layout</li>
                     <li>Lead Capture Form Integration</li>
                 </ul>
-                <a href="#contact" class="btn btn-outline select-btn" onclick="selectPackage('Starter')">Select Starter</a>
+                <a href="#contact" class="btn btn-outline select-btn" onclick="selectPackage('Starter (Custom or Template)')">Select Starter</a>
             </div>
 
             <!-- Growth Tier (Featured) -->
