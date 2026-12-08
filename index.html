@@ -340,6 +340,110 @@
             margin: 0 auto;
         }
 
+        /* Display Template Idea Scroller */
+        .template-carousel-box {
+            margin: 24px auto 0;
+            max-width: 980px;
+            padding: 16px 18px;
+            border-radius: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+        }
+
+        .template-carousel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted-text);
+        }
+
+        .template-carousel-hint {
+            font-size: 0.74rem;
+            color: var(--accent);
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 0.01em;
+        }
+
+        .template-track {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
+            cursor: grab;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .template-track:active {
+            cursor: grabbing;
+        }
+
+        .template-track::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .template-track::-webkit-scrollbar-thumb {
+            background-color: var(--accent);
+            border-radius: 9999px;
+        }
+
+        .template-slide {
+            flex: 0 0 210px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            background-color: var(--bg-color);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            user-select: none;
+        }
+
+        .template-slide:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .template-slide img {
+            display: block;
+            width: 100%;
+            height: 112px;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .template-slide-meta {
+            padding: 9px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            text-align: left;
+        }
+
+        .template-slide-title {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .template-slide-style {
+            font-size: 0.72rem;
+            color: var(--muted-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         .template-disclaimer {
             margin: 18px auto 0;
             max-width: 720px;
@@ -438,71 +542,6 @@
             color: var(--text-color);
             margin-top: 6px;
             opacity: 0.85;
-        }
-
-        /* Template Preview Showcase inside Pricing Cards */
-        .template-showcase {
-            margin-bottom: 22px;
-            padding: 14px;
-            border-radius: 16px;
-            background-color: var(--bg-color);
-            border: 1px dashed var(--card-border);
-        }
-
-        .template-showcase-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            color: var(--muted-text);
-        }
-
-        .placeholder-tag {
-            background-color: var(--accent-soft);
-            color: var(--accent);
-            padding: 2px 8px;
-            border-radius: 9999px;
-            font-size: 0.68rem;
-        }
-
-        .template-thumbs {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-
-        .template-thumb {
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid var(--card-border);
-            background-color: var(--card-bg);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .template-thumb:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-        }
-
-        .template-thumb img {
-            display: block;
-            width: 100%;
-            height: 62px;
-            object-fit: cover;
-        }
-
-        .template-caption {
-            padding: 5px 6px;
-            font-size: 0.7rem;
-            color: var(--muted-text);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            text-align: center;
         }
 
         .features-list {
@@ -638,6 +677,9 @@
             .contact-container {
                 padding: 30px 20px;
             }
+            .template-slide {
+                flex: 0 0 180px;
+            }
         }
     </style>
 </head>
@@ -730,43 +772,111 @@
         <div class="section-header">
             <h2>Transparent Investment Tiers</h2>
             <p>Flexible monthly partnerships designed to scale with your business goals.</p>
+
+            <!-- Display Template Ideas Scroller -->
+            <div class="template-carousel-box" id="template-display">
+                <div class="template-carousel-top">
+                    <span>Layout &amp; Template Ideas</span>
+                    <span class="template-carousel-hint">Scroll or drag &bull; Pauses on hover</span>
+                </div>
+                <div class="template-track" id="template-track" tabindex="0" aria-label="Scrollable template layout ideas">
+                    <div class="template-slide">
+                        <img src="template-starter-1.jpg" alt="Local Service layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Local Service</span>
+                            <span class="template-slide-style">Landscaping &amp; Home Care</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-starter-2.jpg" alt="Cafe and Bakery layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Cafe &amp; Bakery</span>
+                            <span class="template-slide-style">Neighborhood Hospitality</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-starter-3.jpg" alt="Advisory Studio layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Advisory Studio</span>
+                            <span class="template-slide-style">Consulting &amp; Finance</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-custom-1.jpg" alt="Architecture layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Architecture</span>
+                            <span class="template-slide-style">Design &amp; Build Showcase</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-custom-2.jpg" alt="Wellness layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Wellness Clinic</span>
+                            <span class="template-slide-style">Health &amp; Patient Care</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-custom-3.jpg" alt="Real Estate layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Real Estate</span>
+                            <span class="template-slide-style">Property &amp; Legal</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-growth-1.jpg" alt="Hospitality layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Hospitality</span>
+                            <span class="template-slide-style">Taproom &amp; Dining</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-growth-2.jpg" alt="E-Commerce layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">E-Commerce</span>
+                            <span class="template-slide-style">Product &amp; Retail Storefront</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-growth-3.jpg" alt="Construction layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Construction</span>
+                            <span class="template-slide-style">Commercial &amp; Fleet</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-growth-4.jpg" alt="Fitness Club layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Fitness Club</span>
+                            <span class="template-slide-style">Boutique Studio</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-growth-5.jpg" alt="Enterprise layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Enterprise</span>
+                            <span class="template-slide-style">Multi-Region Operations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="template-disclaimer">
-                <strong>Sample Concept Note:</strong> The template previews shown below are illustrative design examples—not existing client companies—created to give customers practical examples of layouts and styles we can build for your business.
+                <strong>Sample Concept Note:</strong> The template previews shown above are illustrative design examples—not existing client companies—created to give customers practical examples of layouts and styles we can build for your business.
             </div>
         </div>
+
         <div class="pricing-grid">
-            <!-- Starter Tier (3 Templates) -->
+            <!-- Starter Tier -->
             <div class="pricing-card">
                 <h3>Starter</h3>
-                <p>Essential digital presence or fast template launch for emerging tristate businesses.</p>
+                <p>Essential digital presence for emerging tristate businesses.</p>
                 <div class="price-stack">
                     <div class="price-monthly">$150<span>/mo</span></div>
                     <div class="price-upfront">$500 to start up - includes the first monthly payment</div>
                 </div>
 
-                <div class="template-showcase">
-                    <div class="template-showcase-header">
-                        <span>Starter Templates</span>
-                        <span class="placeholder-tag">3 Options</span>
-                    </div>
-                    <div class="template-thumbs">
-                        <div class="template-thumb">
-                            <img src="template-starter-1.jpg" alt="Starter Template 1 - Home Services">
-                            <div class="template-caption">Local Service</div>
-                        </div>
-                        <div class="template-thumb">
-                            <img src="template-starter-2.jpg" alt="Starter Template 2 - Cafe & Bakery">
-                            <div class="template-caption">Cafe &amp; Bakery</div>
-                        </div>
-                        <div class="template-thumb">
-                            <img src="template-starter-3.jpg" alt="Starter Template 3 - Advisory Studio">
-                            <div class="template-caption">Advisory</div>
-                        </div>
-                    </div>
-                </div>
-
                 <ul class="features-list">
-                    <li>Single-Page Custom Design or Starter Template Option</li>
+                    <li>Single-Page Custom Design</li>
                     <li>System-Aware Dark & Light Mode</li>
                     <li>Mobile Responsive Layout</li>
                     <li>Lead Capture Form Integration</li>
@@ -774,7 +884,7 @@
                 <a href="#contact" class="btn btn-outline select-btn" onclick="selectPackage('Starter')">Select Starter</a>
             </div>
 
-            <!-- Growth Tier (Center & Featured / Most Popular — 3 Templates) -->
+            <!-- Growth Tier (Center & Featured / Most Popular) -->
             <div class="pricing-card featured">
                 <div class="popular-badge">Most Popular</div>
                 <h3>Growth</h3>
@@ -782,27 +892,6 @@
                 <div class="price-stack">
                     <div class="price-monthly">$250<span>/mo</span></div>
                     <div class="price-upfront">$600 to start up - includes the first monthly payment</div>
-                </div>
-
-                <div class="template-showcase">
-                    <div class="template-showcase-header">
-                        <span>Growth Concepts</span>
-                        <span class="placeholder-tag">3 Options</span>
-                    </div>
-                    <div class="template-thumbs">
-                        <div class="template-thumb">
-                            <img src="template-custom-1.jpg" alt="Growth Template 1 - Architecture Studio">
-                            <div class="template-caption">Architecture</div>
-                        </div>
-                        <div class="template-thumb">
-                            <img src="template-custom-2.jpg" alt="Growth Template 2 - Wellness Clinic">
-                            <div class="template-caption">Wellness</div>
-                        </div>
-                        <div class="template-thumb">
-                            <img src="template-custom-3.jpg" alt="Growth Template 3 - Legal & Real Estate">
-                            <div class="template-caption">Real Estate</div>
-                        </div>
-                    </div>
                 </div>
 
                 <ul class="features-list">
@@ -813,42 +902,13 @@
                 <a href="#contact" class="btn select-btn" onclick="selectPackage('Growth')">Select Growth</a>
             </div>
 
-            <!-- Pro Tier (Right — 5 Templates) -->
+            <!-- Pro Tier (Right) -->
             <div class="pricing-card">
                 <h3>Pro</h3>
                 <p>Comprehensive digital overhaul and scalable architecture for established enterprises.</p>
                 <div class="price-stack">
                     <div class="price-monthly">$350<span>/mo</span></div>
                     <div class="price-upfront">$700 to start up - includes the first monthly payment</div>
-                </div>
-
-                <div class="template-showcase">
-                    <div class="template-showcase-header">
-                        <span>Pro Blueprints</span>
-                        <span class="placeholder-tag">5 Options</span>
-                    </div>
-                    <div class="template-thumbs">
-                        <div class="template-thumb">
-                            <img src="template-growth-1.jpg" alt="Pro Template 1 - Craft Taproom">
-                            <div class="template-caption">Hospitality</div>
-                        </div>
-                        <div class="template-thumb">
-                            <img src="template-growth-2.jpg" alt="Pro Template 2 - E-Commerce Store">
-                            <div class="template-caption">E-Commerce</div>
-                        </div>
-                        <div class="template-thumb">
-                            <img src="template-growth-3.jpg" alt="Pro Template 3 - Commercial Construction">
-                            <div class="template-caption">Construction</div>
-                        </div>
-                        <div class="template-thumb">
-                            <img src="template-growth-4.jpg" alt="Pro Template 4 - Boutique Fitness">
-                            <div class="template-caption">Fitness Club</div>
-                        </div>
-                        <div class="template-thumb">
-                            <img src="template-growth-5.jpg" alt="Pro Template 5 - Enterprise Portal">
-                            <div class="template-caption">Enterprise</div>
-                        </div>
-                    </div>
                 </div>
 
                 <ul class="features-list">
@@ -924,6 +984,99 @@
                 packageInput.value = tierName;
             }
         }
+
+        // Gentle display auto-scroll for template ideas when cursor/user is idle
+        (function initTemplateDisplayScroller() {
+            const track = document.getElementById('template-track');
+            if (!track) return;
+
+            // Duplicate slides once for seamless looping
+            const originalSlides = Array.from(track.children);
+            originalSlides.forEach((slide) => {
+                const clone = slide.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                track.appendChild(clone);
+            });
+
+            let isPointerOver = false;
+            let isDragging = false;
+            let dragStartX = 0;
+            let dragStartScrollLeft = 0;
+            let pauseUntil = 0;
+            let lastTime = null;
+            const pxPerSecond = 22; // Slow, display-like pace
+
+            function pauseAutoScroll(ms = 1800) {
+                pauseUntil = performance.now() + ms;
+            }
+
+            track.addEventListener('mouseenter', () => {
+                isPointerOver = true;
+            });
+
+            track.addEventListener('mouseleave', () => {
+                isPointerOver = false;
+                isDragging = false;
+                pauseAutoScroll(1200);
+            });
+
+            track.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                dragStartX = e.pageX - track.offsetLeft;
+                dragStartScrollLeft = track.scrollLeft;
+                pauseAutoScroll(2200);
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    pauseAutoScroll(2200);
+                }
+            });
+
+            track.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                e.preventDefault();
+                const x = e.pageX - track.offsetLeft;
+                const walk = (x - dragStartX) * 1.2;
+                track.scrollLeft = dragStartScrollLeft - walk;
+            });
+
+            track.addEventListener('wheel', () => {
+                pauseAutoScroll(2000);
+            }, { passive: true });
+
+            track.addEventListener('touchstart', () => {
+                pauseAutoScroll(2500);
+            }, { passive: true });
+
+            track.addEventListener('touchmove', () => {
+                pauseAutoScroll(2500);
+            }, { passive: true });
+
+            function step(now) {
+                if (lastTime === null) lastTime = now;
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+
+                const halfWidth = track.scrollWidth / 2;
+                if (halfWidth > 0 && !isPointerOver && !isDragging && now >= pauseUntil) {
+                    track.scrollLeft += pxPerSecond * dt;
+                    if (track.scrollLeft >= halfWidth) {
+                        track.scrollLeft -= halfWidth;
+                    }
+                }
+
+                // Keep manual reverse scrolling within seamless bounds
+                if (halfWidth > 0 && track.scrollLeft < 0) {
+                    track.scrollLeft += halfWidth;
+                }
+
+                requestAnimationFrame(step);
+            }
+
+            requestAnimationFrame(step);
+        })();
 
         // AJAX Form Submission Handler
         const form = document.getElementById("contact-form");
