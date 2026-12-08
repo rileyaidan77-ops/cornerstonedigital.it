@@ -377,8 +377,8 @@
             gap: 14px;
             overflow-x: auto;
             padding-bottom: 8px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--accent) transparent;
+            scrollbar-width: none; /* Hidden by default */
+            -ms-overflow-style: none;
             cursor: grab;
             -webkit-overflow-scrolling: touch;
         }
@@ -391,9 +391,23 @@
             height: 6px;
         }
 
+        .template-track::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
         .template-track::-webkit-scrollbar-thumb {
-            background-color: var(--accent);
+            background-color: transparent;
             border-radius: 9999px;
+            transition: background-color 0.35s ease;
+        }
+
+        .template-track.scrollbar-visible {
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
+        }
+
+        .template-track.scrollbar-visible::-webkit-scrollbar-thumb {
+            background-color: var(--accent);
         }
 
         .template-slide {
@@ -542,6 +556,14 @@
             color: var(--text-color);
             margin-top: 6px;
             opacity: 0.85;
+        }
+
+        .features-subhead {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-color);
+            opacity: 0.88;
+            margin-bottom: 8px;
         }
 
         .features-list {
@@ -777,7 +799,7 @@
             <div class="template-carousel-box" id="template-display">
                 <div class="template-carousel-top">
                     <span>Layout &amp; Template Ideas</span>
-                    <span class="template-carousel-hint">Scroll or drag &bull; Pauses on hover</span>
+                    <span class="template-carousel-hint">Scroll or drag to interact.</span>
                 </div>
                 <div class="template-track" id="template-track" tabindex="0" aria-label="Scrollable template layout ideas">
                     <div class="template-slide">
@@ -894,6 +916,7 @@
                     <div class="price-upfront">$600 to start up - includes the first monthly payment</div>
                 </div>
 
+                <div class="features-subhead">Everything that comes with the first package, as well as...</div>
                 <ul class="features-list">
                     <li>Up to 5 Custom Pages</li>
                     <li>Local Tristate SEO Optimization</li>
@@ -985,10 +1008,12 @@
             }
         }
 
-        // Gentle display auto-scroll for template ideas when cursor/user is idle
+        // Gentle display auto-scroll for template ideas when cursor/user is idle,
+        // with scrollbar shown only during interaction and fading out afterward
         (function initTemplateDisplayScroller() {
+            const box = document.getElementById('template-display');
             const track = document.getElementById('template-track');
-            if (!track) return;
+            if (!box || !track) return;
 
             // Duplicate slides once for seamless looping
             const originalSlides = Array.from(track.children);
@@ -1003,21 +1028,36 @@
             let dragStartX = 0;
             let dragStartScrollLeft = 0;
             let pauseUntil = 0;
+            let scrollbarHideTimer = null;
             let lastTime = null;
             const pxPerSecond = 22; // Slow, display-like pace
+
+            function showScrollbarTemporarily(fadeAfterMs = 900) {
+                track.classList.add('scrollbar-visible');
+                if (scrollbarHideTimer) {
+                    clearTimeout(scrollbarHideTimer);
+                }
+                scrollbarHideTimer = setTimeout(() => {
+                    if (!isPointerOver && !isDragging) {
+                        track.classList.remove('scrollbar-visible');
+                    }
+                }, fadeAfterMs);
+            }
 
             function pauseAutoScroll(ms = 1800) {
                 pauseUntil = performance.now() + ms;
             }
 
-            track.addEventListener('mouseenter', () => {
+            box.addEventListener('mouseenter', () => {
                 isPointerOver = true;
+                showScrollbarTemporarily(900);
             });
 
-            track.addEventListener('mouseleave', () => {
+            box.addEventListener('mouseleave', () => {
                 isPointerOver = false;
                 isDragging = false;
                 pauseAutoScroll(1200);
+                showScrollbarTemporarily(650);
             });
 
             track.addEventListener('mousedown', (e) => {
@@ -1025,12 +1065,14 @@
                 dragStartX = e.pageX - track.offsetLeft;
                 dragStartScrollLeft = track.scrollLeft;
                 pauseAutoScroll(2200);
+                showScrollbarTemporarily(1200);
             });
 
             window.addEventListener('mouseup', () => {
                 if (isDragging) {
                     isDragging = false;
                     pauseAutoScroll(2200);
+                    showScrollbarTemporarily(800);
                 }
             });
 
@@ -1040,18 +1082,35 @@
                 const x = e.pageX - track.offsetLeft;
                 const walk = (x - dragStartX) * 1.2;
                 track.scrollLeft = dragStartScrollLeft - walk;
+                showScrollbarTemporarily(1200);
             });
+
+            track.addEventListener('scroll', () => {
+                if (isPointerOver || isDragging || performance.now() < pauseUntil) {
+                    showScrollbarTemporarily(900);
+                }
+            }, { passive: true });
 
             track.addEventListener('wheel', () => {
                 pauseAutoScroll(2000);
+                showScrollbarTemporarily(900);
             }, { passive: true });
 
             track.addEventListener('touchstart', () => {
+                isPointerOver = true;
                 pauseAutoScroll(2500);
+                showScrollbarTemporarily(1200);
             }, { passive: true });
 
             track.addEventListener('touchmove', () => {
                 pauseAutoScroll(2500);
+                showScrollbarTemporarily(1200);
+            }, { passive: true });
+
+            track.addEventListener('touchend', () => {
+                isPointerOver = false;
+                pauseAutoScroll(2000);
+                showScrollbarTemporarily(800);
             }, { passive: true });
 
             function step(now) {
