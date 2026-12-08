@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cornerstone Digital | High-Performance Web Design for the DE, PA & MD Tristate Region</title>
-
+    
     <!-- Favicon using your uploaded icon file -->
     <link rel="icon" type="image/svg+xml" href="cornerstone-icon.svg">
-
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap" rel="stylesheet">
@@ -75,19 +75,19 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Subtle Top Background Mark that Fades Out on Scroll */
+        /* Subtle Left-Aligned Background Mark that Fades Out on Scroll */
         .bg-hero-mark {
             position: fixed;
             top: 50%;
-            left: 50%;
-            width: min(680px, 88vw);
+            left: clamp(20px, 5vw, 84px);
+            width: min(520px, 72vw);
             height: auto;
-            transform: translate(-50%, -48%) scale(1);
+            transform: translateY(-48%) scale(1);
             opacity: var(--bg-mark-max-opacity);
             mix-blend-mode: var(--bg-mark-blend);
             filter: saturate(0.85) contrast(0.95);
-            -webkit-mask-image: radial-gradient(ellipse 68% 64% at 50% 48%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0.45) 68%, rgba(0, 0, 0, 0) 100%);
-            mask-image: radial-gradient(ellipse 68% 64% at 50% 48%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0.45) 68%, rgba(0, 0, 0, 0) 100%);
+            -webkit-mask-image: radial-gradient(ellipse 68% 64% at 45% 48%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0.45) 68%, rgba(0, 0, 0, 0) 100%);
+            mask-image: radial-gradient(ellipse 68% 64% at 45% 48%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0.45) 68%, rgba(0, 0, 0, 0) 100%);
             pointer-events: none;
             z-index: 0;
             transition: opacity 0.18s ease-out, transform 0.22s ease-out;
@@ -178,9 +178,11 @@
         }
 
         .nav-logo-img {
-            height: 28px;
+            height: 34px;
             width: auto;
-            border-radius: 4px;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
         }
 
         .nav-logo-text {
@@ -363,6 +365,135 @@
             margin: 0 auto;
         }
 
+        /* Display Template Idea Scroller */
+        .template-carousel-box {
+            margin: 24px auto 0;
+            max-width: 980px;
+            padding: 16px 18px;
+            border-radius: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+        }
+
+        .template-carousel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted-text);
+        }
+
+        .template-carousel-hint {
+            font-size: 0.74rem;
+            color: var(--accent);
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 0.01em;
+        }
+
+        .template-track {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            cursor: grab;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .template-track:active {
+            cursor: grabbing;
+        }
+
+        .template-track::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .template-track::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .template-track::-webkit-scrollbar-thumb {
+            background-color: transparent;
+            border-radius: 9999px;
+            transition: background-color 0.35s ease;
+        }
+
+        .template-track.scrollbar-visible {
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
+        }
+
+        .template-track.scrollbar-visible::-webkit-scrollbar-thumb {
+            background-color: var(--accent);
+        }
+
+        .template-slide {
+            flex: 0 0 210px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            background-color: var(--bg-color);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            user-select: none;
+        }
+
+        .template-slide:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .template-slide img {
+            display: block;
+            width: 100%;
+            height: 112px;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .template-slide-meta {
+            padding: 9px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            text-align: left;
+        }
+
+        .template-slide-title {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .template-slide-style {
+            font-size: 0.72rem;
+            color: var(--muted-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .template-disclaimer {
+            margin: 18px auto 0;
+            max-width: 720px;
+            padding: 12px 18px;
+            border-radius: 14px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--muted-text);
+            font-size: 0.88rem;
+        }
+
         /* Pricing Grid & Enhanced Pricing Cards */
         .pricing-grid {
             display: grid;
@@ -375,13 +506,13 @@
             background-color: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 24px;
-            padding: 40px;
+            padding: 40px 32px;
             display: flex;
             flex-direction: column;
             position: relative;
         }
 
-        /* Featured Card with Subtle Diagonal Pinstripe Texture */
+        /* Featured Card (Growth) with Subtle Diagonal Pinstripe Texture */
         .pricing-card.featured {
             border: 2px solid var(--accent);
             background-image: repeating-linear-gradient(
@@ -450,6 +581,14 @@
             color: var(--text-color);
             margin-top: 6px;
             opacity: 0.85;
+        }
+
+        .features-subhead {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-color);
+            opacity: 0.88;
+            margin-bottom: 8px;
         }
 
         .features-list {
@@ -535,6 +674,19 @@
             min-height: 140px;
         }
 
+        .form-error {
+            color: #b84a39;
+            font-size: 0.92rem;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .form-error {
+                color: #e88d7c;
+            }
+        }
+
         /* Footer */
         footer {
             text-align: center;
@@ -549,11 +701,14 @@
         }
 
         .footer-logo {
-            height: 76px;
-            width: auto;
-            margin-bottom: 18px;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            display: block;
+            margin: 0 auto 18px;
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
         }
 
         @media (max-width: 768px) {
@@ -572,12 +727,15 @@
             .contact-container {
                 padding: 30px 20px;
             }
+            .template-slide {
+                flex: 0 0 180px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Subtle Top Background Mark (Fades away on scroll, returns at top) -->
+    <!-- Subtle Left-Aligned Background Mark (Fades away on scroll, returns at top) -->
     <img src="cornerstone-stacked-dark.svg" alt="" aria-hidden="true" class="bg-hero-mark" id="bgHeroMark">
 
     <!-- Background Texture & Ambient Gradients -->
@@ -604,8 +762,8 @@
             <span class="hero-badge-dot"></span>
             Serving the DE, PA & MD Tristate Region
         </div>
-        <h1>High-Performance Web Design for <span>Tristate Businesses</span></h1>
-        <p>We craft Apple-inspired, narrative-driven digital platforms that elevate local brands, convert visitors effortlessly, and drive sustainable growth across Delaware, Pennsylvania, and Maryland.</p>
+        <h1>We Offer Web Design for <span>Your Business.</span></h1>
+        <p>We craft purpose and quality-driven digital platforms that elevate local brands, convert visitors effortlessly, and drive sustainable growth across the tri-state region of DE, PA, and MD.</p>
         <div class="cta-buttons">
             <a href="#pricing" class="btn">Explore Investment Tiers</a>
             <a href="#contact" class="btn btn-outline">Start a Project</a>
@@ -618,7 +776,7 @@
     <section id="overview">
         <div class="section-header">
             <h2>Clarity. Purpose. Craft.</h2>
-            <p>Deliberate craftsmanship, minimalist architecture, and performance-driven digital growth for business leaders across the DE, PA, and MD tristate region.</p>
+            <p>Deliberate craftsmanship, broad architecture, and performance-driven digital growth for business leaders across the DE, PA, and MD tristate region.</p>
         </div>
         <div class="overview-grid">
             <div class="card">
@@ -626,8 +784,8 @@
                 <p>Local businesses across Delaware, Pennsylvania, and Maryland deserve world-class digital experiences that rival top-tier tech brands, helping you stand out across the tristate region's competitive market.</p>
             </div>
             <div class="card">
-                <h3>System-Aware Engineering</h3>
-                <p>Your website automatically adapts to your client's preferred system theme, featuring refined earth tones and butter-smooth performance on every screen.</p>
+                <h3>Quality and Visually Appearingly Engineered</h3>
+                <p>Your website can be expected to be coded with quality and detail, featuring refined and custom colors and tones and butter-smooth performance on every screen.</p>
             </div>
             <div class="card">
                 <h3>Conversion-First Architecture</h3>
@@ -642,16 +800,16 @@
     <section id="services">
         <div class="section-header">
             <h2>Agency Philosophy & Services</h2>
-            <p>Rooted in editorial elegance, minimalist structure, and robust technical performance.</p>
+            <p>Rooted in editorial elegance, appeasing structure, and robust technical performance.</p>
         </div>
         <div class="services-grid">
             <div class="service-card">
                 <h3>High-Performance Architecture</h3>
-                <p>Every website is engineered for lightning-fast load times, flawless responsiveness, and optimized regional search visibility from day one.</p>
+                <p>Every website created is engineered for lightning-fast load times, flawless responsiveness, and optimized regional search visibility from day one.</p>
             </div>
             <div class="service-card">
                 <h3>Narrative-Driven Design</h3>
-                <p>We blend Apple-inspired minimalist aesthetics with clear, compelling copywriting that guides local clients naturally toward action.</p>
+                <p>We blend minimalist aesthetics with clear, straight-to-the-point and compelling copywriting that guides local clients naturally toward action.</p>
             </div>
             <div class="service-card">
                 <h3>Static Reliability & Security</h3>
@@ -666,8 +824,100 @@
     <section id="pricing">
         <div class="section-header">
             <h2>Transparent Investment Tiers</h2>
-            <p>Flexible monthly partnerships or straightforward one-time builds designed to scale with your business goals.</p>
+            <p>Flexible monthly partnerships designed to scale with your business goals.</p>
+
+            <!-- Display Template Ideas Scroller -->
+            <div class="template-carousel-box" id="template-display">
+                <div class="template-carousel-top">
+                    <span>Layout &amp; Template Ideas</span>
+                    <span class="template-carousel-hint">Scroll or drag to interact.</span>
+                </div>
+                <div class="template-track" id="template-track" tabindex="0" aria-label="Scrollable template layout ideas">
+                    <div class="template-slide">
+                        <img src="template-starter-1.jpg" alt="Local Service layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Local Service</span>
+                            <span class="template-slide-style">Landscaping &amp; Home Care</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-starter-2.jpg" alt="Cafe and Bakery layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Cafe &amp; Bakery</span>
+                            <span class="template-slide-style">Neighborhood Hospitality</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-starter-3.jpg" alt="Advisory Studio layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Advisory Studio</span>
+                            <span class="template-slide-style">Consulting &amp; Finance</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-custom-1.jpg" alt="Architecture layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Architecture</span>
+                            <span class="template-slide-style">Design &amp; Build Showcase</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-custom-2.jpg" alt="Wellness layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Wellness Clinic</span>
+                            <span class="template-slide-style">Health &amp; Patient Care</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-custom-3.jpg" alt="Real Estate layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Real Estate</span>
+                            <span class="template-slide-style">Property &amp; Legal</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-growth-1.jpg" alt="Hospitality layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Hospitality</span>
+                            <span class="template-slide-style">Taproom &amp; Dining</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-growth-2.jpg" alt="E-Commerce layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">E-Commerce</span>
+                            <span class="template-slide-style">Product &amp; Retail Storefront</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-growth-3.jpg" alt="Construction layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Construction</span>
+                            <span class="template-slide-style">Commercial &amp; Fleet</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-growth-4.jpg" alt="Fitness Club layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Fitness Club</span>
+                            <span class="template-slide-style">Boutique Studio</span>
+                        </div>
+                    </div>
+                    <div class="template-slide">
+                        <img src="template-growth-5.jpg" alt="Enterprise layout idea">
+                        <div class="template-slide-meta">
+                            <span class="template-slide-title">Enterprise</span>
+                            <span class="template-slide-style">Multi-Region Operations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="template-disclaimer">
+                <strong>Sample Concept Note:</strong> The template previews shown above are illustrative design examples—not existing client companies—created to give customers practical examples of layouts and styles we can build for your business.
+            </div>
         </div>
+
         <div class="pricing-grid">
             <!-- Starter Tier -->
             <div class="pricing-card">
@@ -675,8 +925,9 @@
                 <p>Essential digital presence for emerging tristate businesses.</p>
                 <div class="price-stack">
                     <div class="price-monthly">$150<span>/mo</span></div>
-                    <div class="price-upfront">or $1,500 one-time build</div>
+                    <div class="price-upfront">$500 to start up - includes the first monthly payment</div>
                 </div>
+
                 <ul class="features-list">
                     <li>Single-Page Custom Design</li>
                     <li>System-Aware Dark & Light Mode</li>
@@ -686,56 +937,55 @@
                 <a href="#contact" class="btn btn-outline select-btn" onclick="selectPackage('Starter')">Select Starter</a>
             </div>
 
-            <!-- Growth Tier (Featured) -->
+            <!-- Growth Tier (Center & Featured / Most Popular) -->
             <div class="pricing-card featured">
                 <div class="popular-badge">Most Popular</div>
                 <h3>Growth</h3>
-                <p>Multi-page immersive experience for growing regional brands.</p>
+                <p>Multi-page experience tailored for growing regional brands.</p>
                 <div class="price-stack">
-                    <div class="price-monthly">$295<span>/mo</span></div>
-                    <div class="price-upfront">or $3,200 one-time build</div>
+                    <div class="price-monthly">$250<span>/mo</span></div>
+                    <div class="price-upfront">$600 to start up - includes the first monthly payment</div>
                 </div>
+
+                <div class="features-subhead">Everything that comes with the first package, as well as...</div>
                 <ul class="features-list">
                     <li>Up to 5 Custom Pages</li>
-                    <li>Advanced Narrative Layouts</li>
-                    <li>Smooth Interaction Physics</li>
                     <li>Local Tristate SEO Optimization</li>
                     <li>Priority Turnaround & Support</li>
                 </ul>
                 <a href="#contact" class="btn select-btn" onclick="selectPackage('Growth')">Select Growth</a>
             </div>
 
-            <!-- Scale Tier -->
+            <!-- Pro Tier (Right) -->
             <div class="pricing-card">
-                <h3>Scale</h3>
-                <p>Comprehensive digital overhaul for established enterprises.</p>
+                <h3>Pro</h3>
+                <p>Comprehensive digital overhaul and scalable architecture for established enterprises.</p>
                 <div class="price-stack">
-                    <div class="price-monthly">$495<span>/mo</span></div>
-                    <div class="price-upfront">or $5,500+ custom build</div>
+                    <div class="price-monthly">$350<span>/mo</span></div>
+                    <div class="price-upfront">$700 to start up - includes the first monthly payment</div>
                 </div>
+
                 <ul class="features-list">
                     <li>Full Multi-Page Architecture</li>
                     <li>Custom Interactive Elements</li>
                     <li>Comprehensive Content Strategy</li>
                     <li>Dedicated Ongoing Maintenance</li>
                 </ul>
-                <a href="#contact" class="btn btn-outline select-btn" onclick="selectPackage('Scale')">Select Scale</a>
+                <a href="#contact" class="btn btn-outline select-btn" onclick="selectPackage('Pro')">Select Pro</a>
             </div>
         </div>
     </section>
 
     <div class="section-divider"></div>
 
-    <!-- 5. Contact Section (Formspree) -->
+    <!-- 5. Contact Section (Formspree AJAX) -->
     <section id="contact">
         <div class="section-header">
             <h2>Let's Build Together</h2>
             <p>Ready to elevate your digital presence across the tristate region? Send us a message below.</p>
         </div>
         <div class="contact-container">
-            <form action="https://formspree.io/f/xppdzjyp" method="POST">
-                <input type="hidden" name="_next" value="https://YOUR-ACTUAL-WEBSITE-URL.com/thank-you.html">
-
+            <form id="contact-form" action="https://formspree.io/f/xdegrdze" method="POST">
                 <div class="form-group">
                     <label for="name">Your Name</label>
                     <input type="text" id="name" name="name" required placeholder="Jane Doe">
@@ -746,14 +996,21 @@
                 </div>
                 <div class="form-group">
                     <label for="package">Interested Package</label>
-                    <input type="text" id="package" name="package" placeholder="Starter / Growth / Scale">
+                    <input type="text" id="package" name="package" placeholder="Starter / Growth / Pro">
                 </div>
                 <div class="form-group">
                     <label for="message">Project Details</label>
                     <textarea id="message" name="message" required placeholder="Tell us about your business and goals..."></textarea>
                 </div>
-                <button type="submit" class="btn" style="width: 100%; cursor: pointer; border: none;">Send Message</button>
+                <button type="submit" id="submit-btn" class="btn" style="width: 100%; cursor: pointer; border: none;">Send Message</button>
+                <p id="form-error" class="form-error" style="display: none;"></p>
             </form>
+
+            <!-- Inline Success Message (Hidden by default) -->
+            <div id="form-success" style="display: none; text-align: center; padding: 20px;">
+                <h3 style="font-family: 'Fraunces', serif; font-size: 2rem; margin-bottom: 12px;">Message Received</h3>
+                <p style="color: var(--muted-text); font-size: 1.05rem;">Thank you for reaching out to Cornerstone Digital. We’ve received your project details and will be in touch shortly.</p>
+            </div>
         </div>
     </section>
 
@@ -780,14 +1037,13 @@
                 const maxOpacity = parseFloat(
                     getComputedStyle(document.documentElement).getPropertyValue('--bg-mark-max-opacity')
                 ) || 0.14;
-                // Fades out over the first ~520px of scrolling and returns smoothly at the top
                 const progress = Math.min(Math.max(scrollY / 520, 0), 1);
                 const currentOpacity = maxOpacity * (1 - progress);
                 const scale = 1 - progress * 0.05;
                 const yOffset = -48 - progress * 6;
 
                 bgHeroMark.style.opacity = currentOpacity.toFixed(4);
-                bgHeroMark.style.transform = `translate(-50%, ${yOffset}%) scale(${scale.toFixed(3)})`;
+                bgHeroMark.style.transform = `translateY(${yOffset}%) scale(${scale.toFixed(3)})`;
             }
         }
 
@@ -801,6 +1057,190 @@
                 packageInput.value = tierName;
             }
         }
+
+        // Gentle display auto-scroll for template ideas when cursor/user is idle,
+        // with scrollbar shown only during interaction and fading out afterward
+        (function initTemplateDisplayScroller() {
+            const box = document.getElementById('template-display');
+            const track = document.getElementById('template-track');
+            if (!box || !track) return;
+
+            const originalSlides = Array.from(track.children);
+            originalSlides.forEach((slide) => {
+                const clone = slide.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                track.appendChild(clone);
+            });
+
+            let isPointerOver = false;
+            let isDragging = false;
+            let dragStartX = 0;
+            let dragStartScrollLeft = 0;
+            let pauseUntil = 0;
+            let scrollbarHideTimer = null;
+            let lastTime = null;
+            const pxPerSecond = 22;
+
+            function showScrollbarTemporarily(fadeAfterMs = 900) {
+                track.classList.add('scrollbar-visible');
+                if (scrollbarHideTimer) {
+                    clearTimeout(scrollbarHideTimer);
+                }
+                scrollbarHideTimer = setTimeout(() => {
+                    if (!isPointerOver && !isDragging) {
+                        track.classList.remove('scrollbar-visible');
+                    }
+                }, fadeAfterMs);
+            }
+
+            function pauseAutoScroll(ms = 1800) {
+                pauseUntil = performance.now() + ms;
+            }
+
+            box.addEventListener('mouseenter', () => {
+                isPointerOver = true;
+                showScrollbarTemporarily(900);
+            });
+
+            box.addEventListener('mouseleave', () => {
+                isPointerOver = false;
+                isDragging = false;
+                pauseAutoScroll(1200);
+                showScrollbarTemporarily(650);
+            });
+
+            track.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                dragStartX = e.pageX - track.offsetLeft;
+                dragStartScrollLeft = track.scrollLeft;
+                pauseAutoScroll(2200);
+                showScrollbarTemporarily(1200);
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    pauseAutoScroll(2200);
+                    showScrollbarTemporarily(800);
+                }
+            });
+
+            track.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                e.preventDefault();
+                const x = e.pageX - track.offsetLeft;
+                const walk = (x - dragStartX) * 1.2;
+                track.scrollLeft = dragStartScrollLeft - walk;
+                showScrollbarTemporarily(1200);
+            });
+
+            track.addEventListener('scroll', () => {
+                if (isPointerOver || isDragging || performance.now() < pauseUntil) {
+                    showScrollbarTemporarily(900);
+                }
+            }, { passive: true });
+
+            track.addEventListener('wheel', () => {
+                pauseAutoScroll(2000);
+                showScrollbarTemporarily(900);
+            }, { passive: true });
+
+            track.addEventListener('touchstart', () => {
+                isPointerOver = true;
+                pauseAutoScroll(2500);
+                showScrollbarTemporarily(1200);
+            }, { passive: true });
+
+            track.addEventListener('touchmove', () => {
+                pauseAutoScroll(2500);
+                showScrollbarTemporarily(1200);
+            }, { passive: true });
+
+            track.addEventListener('touchend', () => {
+                isPointerOver = false;
+                pauseAutoScroll(2000);
+                showScrollbarTemporarily(800);
+            }, { passive: true });
+
+            function step(now) {
+                if (lastTime === null) lastTime = now;
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+
+                const halfWidth = track.scrollWidth / 2;
+                if (halfWidth > 0 && !isPointerOver && !isDragging && now >= pauseUntil) {
+                    track.scrollLeft += pxPerSecond * dt;
+                    if (track.scrollLeft >= halfWidth) {
+                        track.scrollLeft -= halfWidth;
+                    }
+                }
+
+                if (halfWidth > 0 && track.scrollLeft < 0) {
+                    track.scrollLeft += halfWidth;
+                }
+
+                requestAnimationFrame(step);
+            }
+
+            requestAnimationFrame(step);
+        })();
+
+        // AJAX Form Submission Handler
+        const form = document.getElementById("contact-form");
+        const submitBtn = document.getElementById("submit-btn");
+        const formError = document.getElementById("form-error");
+        const formSuccess = document.getElementById("form-success");
+
+        function resetSubmitButton() {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Message";
+            submitBtn.style.opacity = "1";
+        }
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+            formError.style.display = "none";
+            formError.textContent = "";
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending...";
+            submitBtn.style.opacity = "0.7";
+
+            const data = new FormData(event.target);
+
+            try {
+                const response = await fetch(event.target.action, {
+                    method: form.method,
+                    body: data,
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                if (response.ok) {
+                    form.style.display = "none";
+                    formSuccess.style.display = "block";
+                } else {
+                    let errorMessage = "Oops! There was a problem submitting your form.";
+                    try {
+                        const result = await response.json();
+                        if (result && Array.isArray(result.errors) && result.errors.length > 0) {
+                            errorMessage = result.errors.map(err => err.message).join(", ");
+                        }
+                    } catch (_) {
+                    }
+                    formError.textContent = errorMessage;
+                    formError.style.display = "block";
+                    resetSubmitButton();
+                }
+            } catch (_) {
+                formError.textContent = "Oops! There was a problem submitting your form.";
+                formError.style.display = "block";
+                resetSubmitButton();
+            }
+        }
+
+        form.addEventListener("submit", handleSubmit);
     </script>
 </body>
 </html>
