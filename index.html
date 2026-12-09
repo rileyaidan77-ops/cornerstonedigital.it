@@ -3,14 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cornerstone Digital | High-Performance Web Design for the DE, PA & MD Tristate Region</title>
-    
-    <!-- Favicon using your uploaded icon file -->
+    <title>Cornerstone Digital | Web Design for the DE, PA &amp; MD Tristate Region</title>
+    <meta name="description" content="Custom, high-performance static websites for local businesses across Delaware, Pennsylvania, and Maryland. Transparent monthly web design partnerships starting at $150/mo.">
+    <link rel="canonical" href="https://cornerstonedigital.it/">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cornerstone Digital">
+    <meta property="og:title" content="Cornerstone Digital | Web Design for the DE, PA & MD Tristate Region">
+    <meta property="og:description" content="Custom, high-performance websites that elevate local brands and convert visitors across Delaware, Pennsylvania, and Maryland.">
+    <meta property="og:url" content="https://cornerstonedigital.it/">
+    <meta property="og:image" content="https://cornerstonedigital.it/cornerstone-horizontal.svg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="cornerstone-icon.svg">
-    
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap" rel="stylesheet">
+
+    <!-- Local Business Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Cornerstone Digital",
+      "url": "https://cornerstonedigital.it/",
+      "logo": "https://cornerstonedigital.it/cornerstone-icon.svg",
+      "description": "Custom, high-performance web design and digital management for businesses across the Delaware, Pennsylvania, and Maryland tristate region.",
+      "areaServed": [
+        { "@type": "State", "name": "Delaware" },
+        { "@type": "State", "name": "Pennsylvania" },
+        { "@type": "State", "name": "Maryland" }
+      ],
+      "priceRange": "$$"
+    }
+    </script>
+
     <style>
         :root {
             --bg-color: #F4EFE6;
@@ -58,6 +89,15 @@
 
         html {
             scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            body {
+                animation: none !important;
+            }
         }
 
         body {
@@ -170,6 +210,10 @@
             color: var(--accent);
         }
 
+        nav a.btn.active {
+            color: var(--bg-color);
+        }
+
         .nav-logo-link {
             display: flex;
             align-items: center;
@@ -252,6 +296,7 @@
         .hero h1 span {
             background: linear-gradient(135deg, var(--text-color) 30%, var(--accent) 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -320,7 +365,6 @@
             }
         }
 
-        /* Subtle Top Accent Strip on Cards */
         .card::before, .service-card::before {
             content: "";
             position: absolute;
@@ -406,6 +450,12 @@
             -ms-overflow-style: none;
             cursor: grab;
             -webkit-overflow-scrolling: touch;
+        }
+
+        .template-track:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 12px;
         }
 
         .template-track:active {
@@ -512,7 +562,6 @@
             position: relative;
         }
 
-        /* Featured Card (Growth) with Subtle Diagonal Pinstripe Texture */
         .pricing-card.featured {
             border: 2px solid var(--accent);
             background-image: repeating-linear-gradient(
@@ -651,7 +700,7 @@
             font-size: 0.9rem;
         }
 
-        input, textarea {
+        input, select, textarea {
             width: 100%;
             padding: 14px 18px;
             border-radius: 12px;
@@ -663,7 +712,7 @@
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        input:focus, textarea:focus {
+        input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--accent);
             box-shadow: 0 0 0 3px var(--accent-soft);
@@ -700,15 +749,22 @@
             background: linear-gradient(to top, rgba(38, 49, 35, 0.06), transparent);
         }
 
-        .footer-logo {
-            display: block;
+        .footer-logo-wrap {
+            display: inline-block;
             margin: 0 auto 18px;
-            max-width: 220px;
-            width: 100%;
-            height: auto;
-            border-radius: 16px;
+            background-color: #F4EFE6;
+            padding: 8px;
+            border-radius: 18px;
             border: 1px solid var(--card-border);
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+        }
+
+        .footer-logo {
+            display: block;
+            max-width: 210px;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
         }
 
         @media (max-width: 768px) {
@@ -735,17 +791,17 @@
 </head>
 <body>
 
-    <!-- Subtle Left-Aligned Background Mark (Fades away on scroll, returns at top) -->
+    <!-- Subtle Left-Aligned Background Mark -->
     <img src="cornerstone-stacked-dark.svg" alt="" aria-hidden="true" class="bg-hero-mark" id="bgHeroMark">
 
     <!-- Background Texture & Ambient Gradients -->
-    <div class="bg-dot-texture"></div>
-    <div class="atmospheric-glow" style="top: 40px; left: 8%;"></div>
-    <div class="atmospheric-glow secondary" style="top: 680px; right: 5%;"></div>
-    <div class="atmospheric-glow" style="top: 1650px; left: 12%;"></div>
+    <div class="bg-dot-texture" aria-hidden="true"></div>
+    <div class="atmospheric-glow" aria-hidden="true" style="top: 40px; left: 8%;"></div>
+    <div class="atmospheric-glow secondary" aria-hidden="true" style="top: 680px; right: 5%;"></div>
+    <div class="atmospheric-glow" aria-hidden="true" style="top: 1650px; left: 12%;"></div>
 
     <!-- Apple Pill Navigation -->
-    <nav id="navbar">
+    <nav id="navbar" aria-label="Primary Navigation">
         <a href="#hero" class="nav-logo-link">
             <img src="cornerstone-horizontal.svg" alt="Cornerstone Digital Logo" class="nav-logo-img">
             <span class="nav-logo-text">Cornerstone Digital</span>
@@ -759,11 +815,11 @@
     <!-- 1. Hero Section -->
     <section id="hero" class="hero">
         <div class="hero-badge">
-            <span class="hero-badge-dot"></span>
-            Serving the DE, PA & MD Tristate Region
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            Serving the DE, PA &amp; MD Tristate Region
         </div>
         <h1>We Offer Web Design for <span>Your Business.</span></h1>
-        <p>We craft purpose and quality-driven digital platforms that elevate local brands, convert visitors effortlessly, and drive sustainable growth across the tri-state region of DE, PA, and MD.</p>
+        <p>We craft purpose- and quality-driven digital platforms that elevate local brands, convert visitors effortlessly, and drive sustainable growth across Delaware, Pennsylvania, and Maryland.</p>
         <div class="cta-buttons">
             <a href="#pricing" class="btn">Explore Investment Tiers</a>
             <a href="#contact" class="btn btn-outline">Start a Project</a>
@@ -776,20 +832,20 @@
     <section id="overview">
         <div class="section-header">
             <h2>Clarity. Purpose. Craft.</h2>
-            <p>Deliberate craftsmanship, broad architecture, and performance-driven digital growth for business leaders across the DE, PA, and MD tristate region.</p>
+            <p>Deliberate craftsmanship, clean architecture, and performance-driven digital growth for business leaders across the DE, PA, and MD tristate region.</p>
         </div>
         <div class="overview-grid">
             <div class="card">
                 <h3>Built for the Tristate Region</h3>
-                <p>Local businesses across Delaware, Pennsylvania, and Maryland deserve world-class digital experiences that rival top-tier tech brands, helping you stand out across the tristate region's competitive market.</p>
+                <p>Local businesses across Delaware, Pennsylvania, and Maryland deserve world-class digital experiences that rival top-tier brands, helping you stand out in a competitive regional market.</p>
             </div>
             <div class="card">
-                <h3>Quality and Visually Appearingly Engineered</h3>
-                <p>Your website can be expected to be coded with quality and detail, featuring refined and custom colors and tones and butter-smooth performance on every screen.</p>
+                <h3>Engineered for Quality &amp; Visual Appeal</h3>
+                <p>Every website is coded with precision and detail, featuring refined custom color systems, balanced typography, and butter-smooth performance on every screen.</p>
             </div>
             <div class="card">
                 <h3>Conversion-First Architecture</h3>
-                <p>Every layout decision, typography choice, and interaction physics element is built to guide regional clients naturally toward a project inquiry.</p>
+                <p>Every layout decision, typography choice, and interactive element is built to guide regional clients naturally toward a project inquiry.</p>
             </div>
         </div>
     </section>
@@ -799,8 +855,8 @@
     <!-- 3. Agency Philosophy & Services Section -->
     <section id="services">
         <div class="section-header">
-            <h2>Agency Philosophy & Services</h2>
-            <p>Rooted in editorial elegance, appeasing structure, and robust technical performance.</p>
+            <h2>Agency Philosophy &amp; Services</h2>
+            <p>Rooted in editorial elegance, intentional structure, and robust technical performance.</p>
         </div>
         <div class="services-grid">
             <div class="service-card">
@@ -809,10 +865,10 @@
             </div>
             <div class="service-card">
                 <h3>Narrative-Driven Design</h3>
-                <p>We blend minimalist aesthetics with clear, straight-to-the-point and compelling copywriting that guides local clients naturally toward action.</p>
+                <p>We blend minimalist aesthetics with clear, straight-to-the-point copywriting that guides local clients naturally toward action.</p>
             </div>
             <div class="service-card">
-                <h3>Static Reliability & Security</h3>
+                <h3>Static Reliability &amp; Security</h3>
                 <p>Clean, modern static HTML/CSS architecture hosted with enterprise-grade speed for zero plugin bloat, zero downtime, and complete peace of mind.</p>
             </div>
         </div>
@@ -832,79 +888,79 @@
                     <span>Layout &amp; Template Ideas</span>
                     <span class="template-carousel-hint">Scroll or drag to interact.</span>
                 </div>
-                <div class="template-track" id="template-track" tabindex="0" aria-label="Scrollable template layout ideas">
+                <div class="template-track" id="template-track" tabindex="0" role="region" aria-label="Scrollable template layout ideas">
                     <div class="template-slide">
-                        <img src="template-starter-1.jpg" alt="Local Service layout idea">
+                        <img src="template-starter-1.jpg" alt="Local Service layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">Local Service</span>
                             <span class="template-slide-style">Landscaping &amp; Home Care</span>
                         </div>
                     </div>
                     <div class="template-slide">
-                        <img src="template-starter-2.jpg" alt="Cafe and Bakery layout idea">
+                        <img src="template-starter-2.jpg" alt="Cafe and Bakery layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">Cafe &amp; Bakery</span>
                             <span class="template-slide-style">Neighborhood Hospitality</span>
                         </div>
                     </div>
                     <div class="template-slide">
-                        <img src="template-starter-3.jpg" alt="Advisory Studio layout idea">
+                        <img src="template-starter-3.jpg" alt="Advisory Studio layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">Advisory Studio</span>
                             <span class="template-slide-style">Consulting &amp; Finance</span>
                         </div>
                     </div>
                     <div class="template-slide">
-                        <img src="template-custom-1.jpg" alt="Architecture layout idea">
+                        <img src="template-custom-1.jpg" alt="Architecture layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">Architecture</span>
                             <span class="template-slide-style">Design &amp; Build Showcase</span>
                         </div>
                     </div>
                     <div class="template-slide">
-                        <img src="template-custom-2.jpg" alt="Wellness layout idea">
+                        <img src="template-custom-2.jpg" alt="Wellness layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">Wellness Clinic</span>
                             <span class="template-slide-style">Health &amp; Patient Care</span>
                         </div>
                     </div>
                     <div class="template-slide">
-                        <img src="template-custom-3.jpg" alt="Real Estate layout idea">
+                        <img src="template-custom-3.jpg" alt="Real Estate layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">Real Estate</span>
                             <span class="template-slide-style">Property &amp; Legal</span>
                         </div>
                     </div>
                     <div class="template-slide">
-                        <img src="template-growth-1.jpg" alt="Hospitality layout idea">
+                        <img src="template-growth-1.jpg" alt="Hospitality layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">Hospitality</span>
                             <span class="template-slide-style">Taproom &amp; Dining</span>
                         </div>
                     </div>
                     <div class="template-slide">
-                        <img src="template-growth-2.jpg" alt="E-Commerce layout idea">
+                        <img src="template-growth-2.jpg" alt="E-Commerce layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">E-Commerce</span>
                             <span class="template-slide-style">Product &amp; Retail Storefront</span>
                         </div>
                     </div>
                     <div class="template-slide">
-                        <img src="template-growth-3.jpg" alt="Construction layout idea">
+                        <img src="template-growth-3.jpg" alt="Construction layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">Construction</span>
                             <span class="template-slide-style">Commercial &amp; Fleet</span>
                         </div>
                     </div>
                     <div class="template-slide">
-                        <img src="template-growth-4.jpg" alt="Fitness Club layout idea">
+                        <img src="template-growth-4.jpg" alt="Fitness Club layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">Fitness Club</span>
                             <span class="template-slide-style">Boutique Studio</span>
                         </div>
                     </div>
                     <div class="template-slide">
-                        <img src="template-growth-5.jpg" alt="Enterprise layout idea">
+                        <img src="template-growth-5.jpg" alt="Enterprise layout idea" loading="lazy">
                         <div class="template-slide-meta">
                             <span class="template-slide-title">Enterprise</span>
                             <span class="template-slide-style">Multi-Region Operations</span>
@@ -925,44 +981,44 @@
                 <p>Essential digital presence for emerging tristate businesses.</p>
                 <div class="price-stack">
                     <div class="price-monthly">$150<span>/mo</span></div>
-                    <div class="price-upfront">$500 to start up - includes the first monthly payment</div>
+                    <div class="price-upfront">$500 to start up — includes the first monthly payment</div>
                 </div>
 
                 <ul class="features-list">
                     <li>Single-Page Custom Design</li>
-                    <li>System-Aware Dark & Light Mode</li>
+                    <li>System-Aware Dark &amp; Light Mode</li>
                     <li>Mobile Responsive Layout</li>
                     <li>Lead Capture Form Integration</li>
                 </ul>
                 <a href="#contact" class="btn btn-outline select-btn" onclick="selectPackage('Starter')">Select Starter</a>
             </div>
 
-            <!-- Growth Tier (Center & Featured / Most Popular) -->
+            <!-- Growth Tier -->
             <div class="pricing-card featured">
                 <div class="popular-badge">Most Popular</div>
                 <h3>Growth</h3>
                 <p>Multi-page experience tailored for growing regional brands.</p>
                 <div class="price-stack">
                     <div class="price-monthly">$250<span>/mo</span></div>
-                    <div class="price-upfront">$600 to start up - includes the first monthly payment</div>
+                    <div class="price-upfront">$600 to start up — includes the first monthly payment</div>
                 </div>
 
-                <div class="features-subhead">Everything that comes with the first package, as well as...</div>
+                <div class="features-subhead">Everything that comes with Starter, plus:</div>
                 <ul class="features-list">
                     <li>Up to 5 Custom Pages</li>
                     <li>Local Tristate SEO Optimization</li>
-                    <li>Priority Turnaround & Support</li>
+                    <li>Priority Turnaround &amp; Support</li>
                 </ul>
                 <a href="#contact" class="btn select-btn" onclick="selectPackage('Growth')">Select Growth</a>
             </div>
 
-            <!-- Pro Tier (Right) -->
+            <!-- Pro Tier -->
             <div class="pricing-card">
                 <h3>Pro</h3>
-                <p>Comprehensive digital overhaul and scalable architecture for established enterprises.</p>
+                <p>Comprehensive digital overhaul and scalable architecture for established regional businesses.</p>
                 <div class="price-stack">
                     <div class="price-monthly">$350<span>/mo</span></div>
-                    <div class="price-upfront">$700 to start up - includes the first monthly payment</div>
+                    <div class="price-upfront">$700 to start up — includes the first monthly payment</div>
                 </div>
 
                 <ul class="features-list">
@@ -986,28 +1042,36 @@
         </div>
         <div class="contact-container">
             <form id="contact-form" action="https://formspree.io/f/xdegrdze" method="POST">
+                <!-- Formspree Anti-Spam Honeypot -->
+                <input type="text" name="_gotcha" style="display: none;" tabindex="-1" autocomplete="off">
+
                 <div class="form-group">
                     <label for="name">Your Name</label>
-                    <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                    <input type="text" id="name" name="name" required placeholder="Jane Doe" autocomplete="name">
                 </div>
                 <div class="form-group">
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" name="_replyto" required placeholder="jane@business.com">
+                    <input type="email" id="email" name="_replyto" required placeholder="jane@business.com" autocomplete="email">
                 </div>
                 <div class="form-group">
                     <label for="package">Interested Package</label>
-                    <input type="text" id="package" name="package" placeholder="Starter / Growth / Pro">
+                    <select id="package" name="package">
+                        <option value="Not Sure Yet">Not sure yet — let's discuss</option>
+                        <option value="Starter">Starter ($150/mo)</option>
+                        <option value="Growth">Growth ($250/mo — Most Popular)</option>
+                        <option value="Pro">Pro ($350/mo)</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <label for="message">Project Details</label>
                     <textarea id="message" name="message" required placeholder="Tell us about your business and goals..."></textarea>
                 </div>
                 <button type="submit" id="submit-btn" class="btn" style="width: 100%; cursor: pointer; border: none;">Send Message</button>
-                <p id="form-error" class="form-error" style="display: none;"></p>
+                <p id="form-error" class="form-error" style="display: none;" role="alert"></p>
             </form>
 
-            <!-- Inline Success Message (Hidden by default) -->
-            <div id="form-success" style="display: none; text-align: center; padding: 20px;">
+            <!-- Inline Success Message -->
+            <div id="form-success" style="display: none; text-align: center; padding: 20px;" role="status">
                 <h3 style="font-family: 'Fraunces', serif; font-size: 2rem; margin-bottom: 12px;">Message Received</h3>
                 <p style="color: var(--muted-text); font-size: 1.05rem;">Thank you for reaching out to Cornerstone Digital. We’ve received your project details and will be in touch shortly.</p>
             </div>
@@ -1016,13 +1080,16 @@
 
     <!-- Footer -->
     <footer>
-        <img src="cornerstone-stacked-dark.svg" alt="Cornerstone Digital Brand Mark" class="footer-logo">
+        <div class="footer-logo-wrap">
+            <img src="cornerstone-stacked-dark.svg" alt="Cornerstone Digital Brand Mark" class="footer-logo" loading="lazy">
+        </div>
         <p>&copy; 2026 Cornerstone Digital. Crafted for businesses across the DE, PA, and MD tristate region.</p>
     </footer>
 
     <script>
         const nav = document.getElementById('navbar');
         const bgHeroMark = document.getElementById('bgHeroMark');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         function updateScrollEffects() {
             const scrollY = window.scrollY || window.pageYOffset || 0;
@@ -1050,16 +1117,35 @@
         window.addEventListener('scroll', updateScrollEffects, { passive: true });
         updateScrollEffects();
 
-        // Auto-fill package input when clicking a pricing tier CTA
+        // Highlight active section link in navbar
+        (function initNavScrollSpy() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            if (!sections.length || !navLinks.length) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach((link) => {
+                            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                        });
+                    }
+                });
+            }, { rootMargin: '-40% 0px -50% 0px' });
+
+            sections.forEach((sec) => observer.observe(sec));
+        })();
+
+        // Auto-select package dropdown when clicking a pricing tier CTA
         function selectPackage(tierName) {
-            const packageInput = document.getElementById('package');
-            if (packageInput) {
-                packageInput.value = tierName;
+            const packageSelect = document.getElementById('package');
+            if (packageSelect) {
+                packageSelect.value = tierName;
             }
         }
 
-        // Gentle display auto-scroll for template ideas when cursor/user is idle,
-        // with scrollbar shown only during interaction and fading out afterward
+        // Gentle display auto-scroll for template ideas
         (function initTemplateDisplayScroller() {
             const box = document.getElementById('template-display');
             const track = document.getElementById('template-track');
@@ -1134,6 +1220,18 @@
                 showScrollbarTemporarily(1200);
             });
 
+            track.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    pauseAutoScroll(2500);
+                    track.scrollBy({ left: 224, behavior: 'smooth' });
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    pauseAutoScroll(2500);
+                    track.scrollBy({ left: -224, behavior: 'smooth' });
+                }
+            });
+
             track.addEventListener('scroll', () => {
                 if (isPointerOver || isDragging || performance.now() < pauseUntil) {
                     showScrollbarTemporarily(900);
@@ -1168,7 +1266,7 @@
                 lastTime = now;
 
                 const halfWidth = track.scrollWidth / 2;
-                if (halfWidth > 0 && !isPointerOver && !isDragging && now >= pauseUntil) {
+                if (!prefersReducedMotion && halfWidth > 0 && !isPointerOver && !isDragging && now >= pauseUntil) {
                     track.scrollLeft += pxPerSecond * dt;
                     if (track.scrollLeft >= halfWidth) {
                         track.scrollLeft -= halfWidth;
